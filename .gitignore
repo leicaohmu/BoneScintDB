@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+release/
+data/
+private/
+results/
+figures/
+*.npz
+*.pth
+*.log
+.DS_Store

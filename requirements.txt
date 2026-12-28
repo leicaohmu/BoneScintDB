@@ -1,0 +1,15 @@
+numpy
+pandas
+scipy
+scikit-learn>=1.6
+matplotlib
+Pillow
+torch>=2.2
+torchvision>=0.17
+transformers>=4.57
+open_clip_torch>=3.3
+nltk>=3.9
+pytesseract
+pydicom
+python-docx
+playwright
