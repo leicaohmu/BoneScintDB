@@ -1,10 +1,10 @@
-# BoneScintDB — code
+# BoneScintDB
 
 Code accompanying the Data Descriptor *"A report-paired whole-body bone scintigraphy dataset with hierarchical diagnoses and skeletal-region labels"* (Scientific Data, submitted).
 
 BoneScintDB contains 508 de-identified whole-body <sup>99m</sup>Tc-MDP bone scintigraphy examinations (502 patients) from the Department of Nuclear Medicine, the Fourth Affiliated Hospital of Harbin Medical University. Each examination has anterior and posterior views, the full diagnostic report (Chinese original and English translation), 16 fine-grained diagnoses, four triage levels, a metastasis label and 21 report-derived skeletal-region labels.
 
-**The data are not in this repository.** They are available under controlled access from Science Data Bank (https://www.scidb.cn; DOI to be added). Access requires a brief research plan and a signed data use agreement (non-commercial research only; re-identification and onward transfer prohibited).
+The dataset itself is distributed separately via Science Data Bank (https://www.scidb.cn; DOI to be added) under controlled access. Access requires a brief research plan and a signed data use agreement (non-commercial research only; re-identification and onward transfer prohibited).
 
 ## Layout
 
@@ -56,6 +56,10 @@ img, rec = db.load(test.image_id.iloc[0], invert=True)
 ```
 
 Experiments used Python 3.9 with PyTorch 2.2 (retrieval and report generation: Python 3.10, PyTorch 2.6) on two NVIDIA RTX 3090 GPUs. Pretrained weights are loaded from the PyTorch hub cache (`torch.hub.get_dir()`) and the Hugging Face hub.
+
+## Code style
+
+Code is formatted with Black and checked with Ruff (see `pyproject.toml`).
 
 ## Citation
 
