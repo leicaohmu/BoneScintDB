@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 2b: resolve examinations filed twice under different categories (same study ID, identical
+"""Step 5: resolve examinations filed twice under different categories (same study ID, identical
 image).
 Decisions by the reporting physicians: keep the record whose report is the confirmed final version.
 Removed records are moved out of the release; IDs of the remaining records are unchanged (IDs are

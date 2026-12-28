@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 6: descriptive figures/tables of the dataset."""
+"""Step 16: descriptive figures/tables of the dataset."""
 
 import os
 

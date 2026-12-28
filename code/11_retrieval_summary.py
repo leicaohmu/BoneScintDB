@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 12: summarise image-report retrieval over seeds."""
+"""Step 11: summarise image-report retrieval over seeds."""
 
 import glob
 import json

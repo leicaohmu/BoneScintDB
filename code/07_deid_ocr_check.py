@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 13: quantitative de-identification check with Tesseract OCR.
+"""Step 7: quantitative de-identification check with Tesseract OCR.
 (i) Positive control: OCR of the header band of every original capture recovers identifying tokens.
 (ii) Each released panel is OCR-ed and its tokens are matched against the identifiers of the same
 examination

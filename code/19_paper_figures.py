@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Step 19: publication versions of Figs 3-8 and Supplementary Fig. S1, drawn at final print size
-(double column 180 mm, fonts 6-8 pt) and saved as editable SVG (text kept as text), vector PDF and
-600-dpi PNG.
-Reads only saved results / released data. An optional Grad-CAM panel (not part of the paper) is
-drawn only if results/gradcam_cases_seed9.npz exists.
+"""Step 19: publication versions of Figs 3-6 and Supplementary Figs S1-S2, drawn at final print
+size (double column 180 mm, fonts 6-8 pt) and saved as editable SVG (text kept as text), vector PDF
+and 600-dpi PNG. Reads only saved results and released data.
 """
 
 import glob
@@ -93,7 +91,7 @@ def pair(iid):
 m = pd.read_csv(f"{ROOT}/release/metadata.csv")
 reg = pd.read_csv(f"{ROOT}/release/lesion_regions.csv")
 
-# --- Fig. 2: benign mimics and rare categories, each with the report sentence behind its label ---
+# --- Fig. 3: benign mimics and rare categories, each with the report sentence behind its label ---
 # One representative examination per category whose report names the labelled diagnosis; the key
 # sentence is the
 # released English translation (abridged), with the diagnostic phrase highlighted in the colour of
@@ -349,7 +347,7 @@ flet(0.645, 0.998, "b")
 flet(0.005, 0.455, "c")
 save(fig, "Fig4_composition")
 
-# ---------------- Fig. 4: baseline performance ----------------
+# ---------------- Fig. 5: baseline performance ----------------
 MODELS = {
     "resnet50": "ResNet-50",
     "convnext_s": "ConvNeXt-S",
@@ -531,7 +529,7 @@ e_.legend(
 letter(e_, "e", x=-0.47, y=1.06)
 save(fig, "Fig5_performance")
 
-# ---------------- Fig. 5: region localisation ----------------
+# ---------------- Fig. 6: region localisation ----------------
 r = pd.read_csv(f"{R}/summary_regions.csv").set_index("model")
 regs = [c for c in r.columns if c not in ("CV_meanAUC", "Test_meanAUC")]
 order = r.loc["ConvNeXt-S", regs].sort_values(ascending=False).index
@@ -573,35 +571,7 @@ for i, a in enumerate(ax):
     letter(a, "ab"[i], x=-0.05, y=1.06)
 save(fig, "Fig6_regions")
 
-# ---------------- Fig. 6: Grad-CAM ----------------
-gp = f"{R}/gradcam_cases_seed{os.environ.get('GC_SEED', '9')}.npz"
-if os.path.exists(gp):
-    g = np.load(gp, allow_pickle=True)
-    fig, ax = plt.subplots(
-        2, 4, figsize=(FULL, 158 * MM), gridspec_kw=dict(wspace=0.08, hspace=0.22)
-    )
-    for a, img, cam, iid, p, txt in zip(
-        ax.ravel(), g["img"], g["cam"], g["ids"], g["prob"], g["text"]
-    ):
-        a.imshow(img, cmap="gray")
-        a.imshow(np.ma.masked_less(cam, 0.3), cmap="jet", alpha=0.35, vmin=0, vmax=1)
-        a.set_xticks([])
-        a.set_yticks([])
-        for s in a.spines.values():
-            s.set_visible(False)
-        a.set_title(f"{iid}   p = {p:.2f}", fontsize=6.8, loc="center")
-        w = textwrap.wrap(str(txt).strip(), 34)
-        if len(w) > 4:
-            w = w[:4]
-            w[-1] = w[-1].rstrip(",;. ") + " …"
-        a.set_xlabel(
-            "\n".join(w), fontsize=6, linespacing=1.2, color="#2B2F36", va="top", labelpad=3
-        )
-    save(fig, "Fig7_gradcam")
-else:
-    print("no gradcam npz; run 09_gradcam.py first")
-
-# ---------------- Fig. 8: learning curves ----------------
+# ---------------- Supplementary Fig. S2: learning curves ----------------
 L = pd.read_csv(f"{R}/learning_curve.csv")
 FR = [0.25, 0.5, 0.75, 1.0]
 
@@ -704,7 +674,7 @@ for a_, l_, t_ in TT:
     p_ = a_.get_position()
     fig.text(p_.x0 - 0.045, 0.985, l_, fontsize=9, fontweight="bold", va="top", ha="left")
     fig.text(p_.x0, 0.985, t_, fontsize=7.5, fontweight="bold", va="top", ha="left")
-save(fig, "Fig8_learning_curve")
+save(fig, "FigS2_learning_curve")
 
 # --- Supplementary Fig. S1: clinical plausibility of report-derived regions ---
 Rg = reg.set_index("image_id").loc[m.image_id]

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 2c: harmonise examination labels with the signed report impression.
+"""Step 6: harmonise examination labels with the signed report impression.
 Examinations filed under a normal/benign category whose impression states bone metastasis as the
 diagnosis
 (not as one item of a differential) are relabelled from the report: 'consider bone metastasis' ->

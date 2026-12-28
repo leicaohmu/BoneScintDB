@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 10: per-region AUC of report-supervised skeletal-region localisation, and the view
+"""Step 17: per-region AUC of report-supervised skeletal-region localisation, and the view
 comparison."""
 
 import os

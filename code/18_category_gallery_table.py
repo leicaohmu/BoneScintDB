@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 17: (i) gallery of benign mimics and rare categories; (ii) online-only table of descriptive
+"""Step 18: (i) gallery of benign mimics and rare categories; (ii) online-only table of descriptive
 statistics per
 fine-grained category."""
 

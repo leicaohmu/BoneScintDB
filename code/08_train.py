@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Step 3: baseline classifiers (technical validation).
-python 03_train.py --task coarse --model resnet50 --fold 0 --gpu 0
+"""Step 8: baseline classifiers (technical validation).
+python 08_train.py --task coarse --model resnet50 --fold 0 --gpu 0
 Input = anterior and posterior views placed side by side (inverted grayscale, 518x378)."""
 
 import argparse

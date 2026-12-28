@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Step 16: report-generation baselines on the independent test set.
+"""Step 12: report-generation baselines on the independent test set.
 (a) random report from the training partition (reference floor); (b) retrieval-based generation: the
 training report
 whose text embedding (or whose image embedding) is closest to the test image in the contrastive
-model of step 11;
+model of step 10;
 (c) structured generation: a template filled with the skeletal regions and triage category predicted
 by the ConvNeXt-S
-models of step 3 (per-region thresholds chosen on out-of-fold validation predictions).
+models of step 8 (per-region thresholds chosen on out-of-fold validation predictions).
 Metrics: BLEU-1/4 and ROUGE-L against the English reference report, and clinical efficacy - micro-F1
 of the skeletal
 regions named in the generated report, accuracy of its triage category and F1 for stating

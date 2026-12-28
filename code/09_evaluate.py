@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 4: evaluate baselines. CV metrics on validation folds; test metrics from the 10-fold
+"""Step 9: evaluate baselines. CV metrics on validation folds; test metrics from the 10-fold
 ensemble."""
 
 import glob

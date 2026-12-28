@@ -22,22 +22,35 @@ BONESCINTDB_ROOT/
 
 ## Scripts
 
-| Step | Script | Purpose |
-|---|---|---|
-| Data preparation (hospital only) | `01_preprocess.py` | de-identification, panel extraction, report parsing |
-| | `02_labels_splits.py`, `02b_resolve_duplicates.py`, `02c_harmonise_labels.py` | label hierarchy, duplicate resolution, label harmonisation, patient-level splits |
-| | `05_lesion_sites.py` | skeletal-region labels from report findings |
-| | `07_build_release.py` | release metadata with English translations |
-| | `13_deid_ocr_check.py` | OCR verification of de-identification |
-| Validation (runs on the released data) | `03_train.py`, `run_all.sh`, `run_extra.sh`, `run_regions.sh`, `run_views.sh`, `run_lc.sh` | baseline training (metastasis, triage, fine-grained, regions, single views, learning curves) |
-| | `04_evaluate.py` | metrics, bootstrap CIs, ROC and confusion figures |
-| | `06_dataset_figures.py`, `08_report_label_consistency.py`, `10_region_figure.py`, `14_data_checks.py`, `15_learning_curve.py` | descriptive statistics and technical validation |
-| | `11_retrieval.py`, `12_retrieval_summary.py`, `run_retrieval.sh` | image–report retrieval (BiomedCLIP via open_clip) |
-| | `16_report_generation.py` | report-generation baselines |
-| Figures | `17_category_gallery_table.py`, `19_paper_figures.py` | result figures (Figs 3–6, Supplementary Figs S1–S2) and Online-only Table 1; the schematic Figs 1–2 were drawn separately |
-| Loader | `bonescintdb.py` | minimal data loader with the predefined splits and benchmark tasks |
+Scripts are numbered in the order they are run.
 
-`run_v3.sh` reproduces the final analysis end to end (label harmonisation, then every label-dependent analysis); `run_everything.sh` is the earlier full run.
+Building the release (run at the hospital; needs the original records):
+
+| Script | Purpose |
+|---|---|
+| `01_preprocess.py` | de-identification, panel extraction, report parsing |
+| `02_labels_splits.py` | label hierarchy and patient-level splits |
+| `03_lesion_sites.py` | skeletal-region labels from the report findings |
+| `04_build_release.py` | release metadata with English translations |
+| `05_resolve_duplicates.py` | removal of examinations filed twice |
+| `06_harmonise_labels.py` | label harmonisation with the report impressions |
+| `07_deid_ocr_check.py` | OCR check of de-identification |
+
+Technical validation (runs on the released data):
+
+| Script | Purpose |
+|---|---|
+| `08_train.py` | baseline image models; called by the `train_*.sh` scripts |
+| `09_evaluate.py` | metrics, bootstrap CIs, ROC and confusion figures |
+| `10_retrieval.py`, `11_retrieval_summary.py` | image-report retrieval (BiomedCLIP via open_clip) |
+| `12_report_generation.py` | report-generation baselines |
+| `13_report_label_consistency.py` | agreement of labels with the report text |
+| `14_data_checks.py` | duplicates, split balance, clinical plausibility of regions |
+| `15_learning_curve.py` | learning curves |
+| `16_dataset_figures.py` to `19_paper_figures.py` | descriptive figures, Online-only Table 1 and the result figures of the paper |
+| `bonescintdb.py` | data loader with the predefined splits and benchmark tasks |
+
+`run_pipeline.sh` runs steps 8-19 in order. The schematic Figs 1-2 were drawn separately.
 
 ## Quick start
 
@@ -45,7 +58,7 @@ BONESCINTDB_ROOT/
 pip install -r requirements.txt
 export BONESCINTDB_ROOT=/path/to/workdir   # contains release/ and code/
 cd code
-python 03_train.py --task metastasis --model convnext_small --fold 0 --gpu 0
+python 08_train.py --task metastasis --model convnext_s --fold 0 --gpu 0
 ```
 
 ```python

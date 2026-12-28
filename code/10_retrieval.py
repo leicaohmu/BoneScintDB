@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Step 11: image-report retrieval benchmark (vision-language task).
+"""Step 10: image-report retrieval benchmark (vision-language task).
 Settings: (a) zero-shot BiomedCLIP; (b) BiomedCLIP fine-tuned contrastively; (c) ConvNeXt-S image
 encoder at native
 resolution + BiomedCLIP text encoder, trained contrastively. Train = cross-validation partition
 (fold 0 for early
 stopping), evaluation = independent test set (103 image-report pairs).
-python 11_retrieval.py --setting zeroshot|biomedclip|convnext --gpu 0"""
+python 10_retrieval.py --setting zeroshot|biomedclip|convnext --gpu 0"""
 
 import argparse
 import json

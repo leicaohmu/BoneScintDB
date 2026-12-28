@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 8: label-report consistency. A text classifier trained only on the report (findings +
+"""Step 13: label-report consistency. A text classifier trained only on the report (findings +
 impression)
 predicts the image label on the same patient-level splits; high agreement indicates labels faithful
 to the reports.

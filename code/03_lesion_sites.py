@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 5: rule-based extraction of skeletal regions with abnormal uptake from the Chinese findings
+"""Step 3: rule-based extraction of skeletal regions with abnormal uptake from the Chinese findings
 text."""
 
 import os

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Step 7: attach English translations and write the release metadata (CSV + data dictionary)."""
+"""Step 4: attach English translations and write the release metadata (CSV + data dictionary)."""
 
 import json
 import os
