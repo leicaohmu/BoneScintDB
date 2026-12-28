@@ -4,7 +4,7 @@ Code accompanying the Data Descriptor *"A report-paired whole-body bone scintigr
 
 BoneScintDB contains 508 de-identified whole-body <sup>99m</sup>Tc-MDP bone scintigraphy examinations (502 patients) from the Department of Nuclear Medicine, the Fourth Affiliated Hospital of Harbin Medical University. Each examination has anterior and posterior views, the full diagnostic report (Chinese original and English translation), 16 fine-grained diagnoses, four triage levels, a metastasis label and 21 report-derived skeletal-region labels.
 
-The dataset itself is distributed separately via Science Data Bank (https://www.scidb.cn; DOI to be added) under controlled access. Access requires a brief research plan and a signed data use agreement (non-commercial research only; re-identification and onward transfer prohibited).
+The dataset itself is distributed separately on Zenodo (DOI to be added) under controlled access. Access requires a brief research plan and a signed data use agreement (non-commercial research only; re-identification and onward transfer prohibited).
 
 ## Layout
 
