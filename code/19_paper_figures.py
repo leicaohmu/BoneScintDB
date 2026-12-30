@@ -121,10 +121,10 @@ CASES = [
         "[[post-knee-arthroplasty changes]].",
     ),
     (
-        "BS0128",
+        "BS0032",
         "Impression",
-        "Increased bone metabolism in the left femoral head, considering: (1) [[ischemic change "
-        "of the femoral head]]; (2) bone metastases.",
+        "Increased bone metabolism in the right hip joint, consistent with [[avascular necrosis "
+        "of the femoral head]].",
     ),
     (
         "BS0092",

@@ -1,6 +1,6 @@
 # BoneScintDB
 
-Code accompanying the Data Descriptor *"A report-paired whole-body bone scintigraphy dataset with hierarchical diagnoses and skeletal-region labels"* (Scientific Data, submitted).
+Code accompanying the BoneScintDB dataset paper (manuscript under review).
 
 BoneScintDB contains 508 de-identified whole-body <sup>99m</sup>Tc-MDP bone scintigraphy examinations (502 patients) from the Department of Nuclear Medicine, the Fourth Affiliated Hospital of Harbin Medical University. Each examination has anterior and posterior views, the full diagnostic report (Chinese original and English translation), 16 fine-grained diagnoses, four triage levels, a metastasis label and 21 report-derived skeletal-region labels.
 
